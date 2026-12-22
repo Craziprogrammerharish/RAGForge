@@ -1,0 +1,538 @@
+﻿id,document_name,chapter_num,chapter_title,sub_title,content,chapter_start_page,chapter_end_page,page_num
+1,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,1,Model Context Protocol (MCP),,"Model Context
+
+Protocol (MCP)
+Everything you need to know about connecting your
+data services to LLM Agents",1,2,1
+2,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,1,Model Context Protocol (MCP),Agenda,"Agenda
+
+ Background: AI & Agents
+ 1
+
+ MCP Overview & Beneﬁts
+ 2
+
+ 3 What to Know: Data Services, Inÿra APIs, Agent SDks.
+
+ Resources and Q&A
+ 4",1,2,2
+3,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,2,Background Context,,"Background
+
+Context
+Agents & Architecture
+Challenges",3,15,3
+4,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,2,Background Context,What is an Agent?,"What is an Agent?
+
+Agents are applications that use Observation Thought
+ Response ÿrom the action Reasoning how to act
+generative AI models to think and act
+towards goals
+
+Automates complex enterprise workﬂows Agents
+ Reason & Act
+Uses reasoning and planning to determine the steps
+
+Utilizes tools to access data and take actions such
+as querying databases or calling APIs
+
+ Action
+ Invoke a tool to take an action",3,15,4
+5,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,2,Background Context,The journey to Agents,"The journey to Agents
+
+ Single-LLM Features Workﬂows Agents
+
+ Summarisation, simple LLMs orchestrated by code LLMs deciding their own
+ (linear) Q&A, Extraction, trajectories
+ Classiﬁcation
+
+ Action
+
+ IN Environment
+ LLM
+ LLM
+ OUT
+ IN
+ LLM
+ IN Aggregator OUT
+ LLM
+ Feedback
+ LLM
+ OUT
+
+5
+ anthropic.com/engineering/building-effective-agents",3,15,5
+6,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,2,Background Context,"AI Agents plan, reason, and execute tasks ÿor users","AI Agents plan, reason, and execute tasks ÿor users
+
+ End User
+ Four Key Components
+
+ query response
+ ● Model: Used to reason over
+
+ goals, determine the plan and
+ Agent Runtime
+ generate a response
+
+ Orchestration
+ ● Tools: Fetch data, perform
+ (e.g. Agent Brain) Generative AI Models
+ actions or transactions by
+ (An agent can use
+ Profile, goals & multiple models) calling other APIs or services
+ instructions
+
+ ● Orchestration: Maintain
+ Memory
+ memory and state (including
+ short-term long-term Tools
+ the approach used to plan),
+
+ APIs Functions tools, data provided/fetched,
+
+ Model based etc
+ Reasoning/Planning
+ (Question Decomp &
+ Databases Agents ● Runtime: Execute the system
+ Reflection)
+ when invoked",3,15,6
+7,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,2,Background Context,Challenges with Agents,"Challenges with Agents
+
+ End User
+
+ query response
+
+ Lack oÿ standards and monolithic
+
+ Agent Runtime architecture:
+
+ 1. Complex many-to-many
+ Orchestration
+ (e.g. Agent Brain) Generative AI Models vendor integrations ÿor APIs,
+ (An agent can use
+ Profile, goals & multiple models) servers, and client tools
+ instructions
+
+ 2. Poor tool re-usability &
+ Memory
+ inability to scale tool
+ short-term long-term Tools
+ oÿÿerings
+ APIs Functions
+ Model based 3. Lower quality agents as it is
+ Reasoning/Planning
+ diÿﬁcult to connect agents to
+ (Question Decomp &
+ Databases Agents
+ Reflection)
+ the right tools quickly.",3,15,7
+8,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,2,Background Context,Solution….,"Solution….
+
+ An open protocol that standardizes how
+ applications provide context to LLMs.
+
+ Standardized how to
+ Like a USB-C port ÿor
+ connect AI to data
+ AI applications
+ sources and tools
+
+ modelcontextprotocol.io
+8",3,15,8
+9,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,2,Background Context,Broad Adoption,Broad Adoption,3,15,9
+10,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,2,Background Context,MCP Solves Agent Challenges,"MCP Solves Agent Challenges
+MCP follows a client-server architecture where a host application can connect to multiple servers
+
+ 1. Composable & Modular: Combine reusable,
+ independent components. Federated on the
+ client-side.
+
+ 2. Shareable & Reusable: Discover, share, and
+ reuse components via registries and
+ marketplaces.
+
+ 3. Secure & Isolated: Each component
+ accesses only necessary context, ensuring
+ privacy and safety. Full security surface is
+ still in development
+
+ 4. Rapid Innovation & Dev Uptake: Low barrier
+ to entry. Easily swap or add modules to
+ prototype and scale faster. Fuels ecosystem
+ growth and collaboration",3,15,10
+11,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,2,Background Context,MCP Architecture,"MCP Architecture
+
+ MCP Client MCP Server
+ Interacts with the user, agents or other systems Stateful, persistent, Oÿÿers capabilities
+ bi-directional connection
+ Invokes Tools Exposes Tools
+ Queries ÿor Resources Exposes Resources
+ Interpolates Prompts Exposes Prompts
+
+ Tools Resources Prompts
+ Model-controlled Application-controlled User-controlled
+ Functions Invoked by the Data exposed Pre-deﬁned templates ÿor AI
+ model to the application interactions
+ Retrieve / search Files Document Q&A
+ Send a message Database Records Transcript Summary
+ Update DB records API Responses Output as JSON",3,15,11
+12,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,2,Background Context,MCP Hosts,"MCP Hosts
+
+Most MCP Hosts are
+Developer Tools
+
+VS Code, Cursor,
+Windsurÿ, Cline
+
+But also end-user ÿacing
+AI Assistants: Claude,
+ChatGPT, Amazon Q,
+AgentSpace, CoPilot
+
+And in APIs Anthropic +
+OpenaAI
+
+In the ÿuture we will see
+many more MCP Hosts as
+part oÿ Agentic
+Applications",3,15,12
+13,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,2,Background Context,MCP Registries & Marketplaces,"MCP Registries & Marketplaces
+
+● MCP Servers GitHub (500)
+● Smithery (5565)
+● Glama.ai (4383)
+● mcp.so (12231)
+● Cursor Directory (1800)
+● OpenTools (170)
+● mcp.run (114 MCP Servlets)
+● Docker MCP Catalog (108 Services)
+● Pipedream (2700)
+
+● More coming ÿrom Anthropic, Google, Microsoÿt",3,15,13
+14,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,2,Background Context,MCP Servers and Integrations,"Everything a developer needs to know
+
+MCP Servers and Integrations
+
+ Data Services
+ 1 Provide context to AI
+
+ Inÿrastructure APIs
+ 2 Control resources
+
+ Agent SDKs
+ 3
+ Integrate MCP when building agents",3,15,14
+15,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,2,Background Context,Graph Database MCP Tools,"Graph Database MCP Tools
+
+ mcp-neo4j-cypher mcp-neo4j-memory mcp-neo4j-cloud-aura-api
+ natural language to knowledge graph Neo4j Aura cloud service
+ Cypher queries memory stored in management API
+ Neo4j",3,15,15
+16,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,3,Data & Memory Services with MCP,,"Data & Memory
+
+Services with MCP
+
+Demo + Architecture",16,26,16
+17,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,3,Data & Memory Services with MCP,Conﬁgure MCP Server,Conﬁgure MCP Server,16,26,17
+18,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,3,Data & Memory Services with MCP,MCP Architecture - Data Services,"MCP Architecture - Data Services
+
+ MCP Host
+ Claude, IDE, Q, CoPilot
+
+ MCP Client
+ neo4j-cypher
+ MCP Transport
+ (STDIO/HTTPS)
+
+ MCP Server
+ neo4j-cypher - Schema + Cypher
+ LLM Integration
+ Parameter Extraction + Planning
+ Bolt
+
+ Neo4j Database
+ GraphRAG on Knowledge Graph",16,26,18
+19,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,3,Data & Memory Services with MCP,FastMCP,"FastMCP
+
+ github.com/neo4j-contrib/mcp-neo4j",16,26,19
+20,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,3,Data & Memory Services with MCP,MCP Inspector,"MCP Inspector
+
+ npx @modelcontextprotocol/inspector",16,26,20
+21,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,3,Data & Memory Services with MCP,MCP Server Example - Database Access,MCP Server Example - Database Access,16,26,21
+22,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,3,Data & Memory Services with MCP,Assistant Memory,"MCP Memory ÿor a growing, adaptive Knowledge Base
+
+Assistant Memory
+
+ Capture Learnings & Retain Knowledge
+ 1 Keep conversational ÿacts across conversations
+
+ Explainable Representation
+ 2 Knowledge as a graph
+
+ Shared
+ 3
+ Share learnings across team",16,26,22
+23,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,3,Data & Memory Services with MCP,System Prompt ÿor Automatic Memory Capture,System Prompt ÿor Automatic Memory Capture,16,26,23
+24,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,3,Data & Memory Services with MCP,MCP Server Example - Memory,MCP Server Example - Memory,16,26,24
+25,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,3,Data & Memory Services with MCP,MCP Architecture - Memory Services,"MCP Architecture - Memory Services
+
+ MCP Host
+ Claude, IDE, Q, CoPilot
+
+ MCP Client
+ neo4j-memory
+ MCP Transport
+ (STDIO/HTTPS)
+
+ MCP Server
+ neo4j-memory entities, relations,
+ LLM Integration observations
+ Parameter Extraction + Planning
+ Bolt
+
+ Neo4j Aura Database
+ Memory Knowledge Graph",16,26,25
+26,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,3,Data & Memory Services with MCP,FastMCP,"FastMCP
+
+github.com/neo4j-contrib/mcp-neo4j",16,26,26
+27,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,4,Infrastructure APIs with MCP,,"Infrastructure
+
+APIs with MCP
+
+Architecture + Demo",27,31,27
+28,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,4,Infrastructure APIs with MCP,MCP ÿor Inÿrastructure,MCP ÿor Inÿrastructure,27,31,28
+29,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,4,Infrastructure APIs with MCP,MCP Architecture - Inÿrastructure Services,"MCP Architecture - Inÿrastructure Services
+
+ MCP Host
+ VS Code, Cursor, Windsurÿ
+
+ MCP Client
+ neo4j-aura-manager
+ MCP Transport
+ (STDIO/HTTPS)
+
+ LLM Integration MCP Server
+ Parameter Extraction + Planning neo4j-aura-manager - API Tools
+
+ HTTPS
+
+ Neo4j Aura API
+ Instance + Tenant Management",27,31,29
+30,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,4,Infrastructure APIs with MCP,Aura API,"Aura API
+
+ neo4j.com/docs/aura/platform/api/specification",27,31,30
+31,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,4,Infrastructure APIs with MCP,MCP Server Example - Inÿrastructure Services,MCP Server Example - Inÿrastructure Services,27,31,31
+32,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,5,Agent SDKs,,"Agent SDKs
+
+Workﬂow & Demo",32,36,32
+33,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,5,Agent SDKs,"Agent SDK - e.g. ADK, LangGraph, CrewAI","Agent SDK - e.g. ADK, LangGraph, CrewAI
+
+ MCP Host
+ User Input - Natural Language Task
+
+ ADK Runner
+ Runner (Orchestrate) + Session
+ MCP Transport
+ (STDIO/HTTP)
+
+ Gemini API Client MCP Server
+ Parameter Extraction + Planning Tools + Resources + Prompts
+
+ Neo4j Database
+ Schema + Tools + Execute Queries +
+ Text2Cypher",32,36,33
+34,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,5,Agent SDKs,ADK with MCP Tools to Access a Neo4j Server,"ADK with MCP Tools to Access a Neo4j Server
+
+from google.adk.agents import Agent
+from google.adk.tools.mcp_tool.mcp_toolset import MCPToolset, StdioServerParameters
+dotenv.load_dotenv(""neo4j-memory.env"")
+root_agent = Agent(
+ name=""memory_agent"",
+ model=""gemini-2.0-flash-exp"",
+ description=""""""
+ Agent to access conversational and fact memories as Memory entities with observations
+ and relationships stored in a knowledge graph.
+ """""",
+ instruction=""""""
+ You are an assistant with access to a graph database with connected memory entities.
+ Generate and execute Cypher queries based on the schema to read memory entities and their relationships.
+ """""",
+ tools=[MCPToolset(
+ connection_params=StdioServerParameters(
+ command='uvx',
+ args=[
+ ""mcp-neo4j-cypher"",
+ ],
+ env={ k: os.environ[k] for k in [""NEO4J_URI"",""NEO4J_USERNAME"",""NEO4J_PASSWORD""] }
+ ),
+ )] github.com/jexp/adk-mcp-test
+)",32,36,34
+35,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,5,Agent SDKs,ADK with MCP Tools to Access a Neo4j Server,ADK with MCP Tools to Access a Neo4j Server,32,36,35
+36,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,5,Agent SDKs,ADK with MCP Tools to Access a Neo4j Server,ADK with MCP Tools to Access a Neo4j Server,32,36,36
+37,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,6,Investment Research Agent,,"Investment
+
+ Research Agent
+ Using a Knowledge Graph to gather insights
+ about company opportunities
+
+37",37,39,37
+38,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,6,Investment Research Agent,Company & News Graph,"Company & News Graph
+
+ ● Companies
+ ● People
+ ● Articles
+ ﹣ Chunks
+ ● Industries
+ ● Technologies
+
+38",37,39,38
+39,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,6,Investment Research Agent,Some Tools,"Some Tools
+
+ List oÿ industries
+ News in timeÿrame
+ Companies in
+ industry
+ Article details
+
+ People at company Companies in article
+
+39",37,39,39
+40,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,7,Neo4j Integration in MCP Toolbox,,"Neo4j Integration
+ in MCP Toolbox
+ Neo4j Sources & Cypher Tools
+
+40",40,45,40
+41,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,7,Neo4j Integration in MCP Toolbox,ADK with MCP Toolbox ÿor Databases,"ADK with MCP Toolbox ÿor Databases
+
+from google.adk.tools.mcp_tool.mcp_toolset
+ import MCPToolset, SseServerParams
+
+async def load_tools(mcp_url):
+ async with MCPToolset(
+ connection_params=SseServerParams(url=mcp_url)) as toolset:
+ tools = await toolset.load_tools()
+ return tools
+
+tools = await load_tools(""https://<mcp-url>/mcp/sse"")
+tools.extend([get_schema])
+
+investment_research_agent = Agent(
+ model=MODEL,
+ name='investment_research_agent',
+ instruction=""""""You are an agent that has access to a
+knowledge graph of companies (organizations), ... """""",
+ tools=tools)",40,45,41
+42,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,7,Neo4j Integration in MCP Toolbox,Source Deﬁnition,"Source Deﬁnition
+
+ sources:
+ companies-graph:
+ kind: ""neo4j""
+ uri: ""neo4j+s://demo.neo4jlabs.com""
+ user: ""companies""
+ password: ""companies""
+ database: ""companies""
+
+42",40,45,42
+43,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,7,Neo4j Integration in MCP Toolbox,Tool Deﬁnition,"Tool Deﬁnition
+
+ tools:
+ companies_in_articles:
+ kind: neo4j-cypher
+ source: companies-graph
+ statement: |
+
+ MATCH (a:Article)-[:MENTIONS]->(c)
+ WHERE a.id = $article_id AND not exists { (c)<-[:HAS_SUBSIDARY]-() }
+ RETURN c.id as company_id, c.name as name, c.summary as summary
+ description: Retrieves companies mentioned in articles by article id
+ parameters:
+ - name: article_id
+ type: string
+ description: Article id to find mentioned companies for
+
+43",40,45,43
+44,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,7,Neo4j Integration in MCP Toolbox,"Investment Agent (ADK, MCP, GraphRAG)","Investment Agent (ADK, MCP, GraphRAG)
+
+ ● ADK with MCP Tools + MCP Toolbox
+
+ ﹣ text2cypher Tool
+
+ ﹣ speciﬁc domain query tools
+
+ ﹣ Python and MCP integrations
+
+ people at company
+ Investor Agent 🧰 MCP
+ company in industry
+ (child 🤖) Toolbox news on company
+ news in timeÿrame
+ Investment Research
+ industries
+ Investment Agent
+ Agent 🐍Python
+ (child 🤖)
+ 🛠
+ (root 🤖) get_schema
+ read_query
+ Database Agent
+ 🐍 Python investments
+ 🛠
+ (child 🤖)
+
+44 Neo4j Inc. All rights reserved 2024
+ Blog Post Agent Development Kit - MCP Toolbox - Neo4j",40,45,44
+45,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,7,Neo4j Integration in MCP Toolbox,MCP Challenges Being Addressed,"MCP Challenges Being Addressed
+
+ Discovery/ Package Mgmt
+ No signature, trusted package
+ source, diÿÿ languages
+ Security Deployment
+ Tokens as Most MCP servers
+ parameters/env are local servers
+ New - OAuth 2.1 Network access,
+ VPC, …
+
+ Support
+ Mixed level oÿ support in
+ Stateÿulness
+ clients
+Non-scalable stateÿul connections",40,45,45
+46,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,8,Resources,,Resources,46,48,46
+47,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,8,Resources,Get Started with MCP,"Everything a developer needs to know
+
+Get Started with MCP
+
+MCP Summary Fundamentals to Learn Resources
+
+Standard protocol to connect 1. Data Services:
+ Get Started Blog
+AI to data sources and tools Provide context to AI
+
+Client-server architecture: 2. Inÿrastructure APIs:
+1. Client manages connections to Control Resources
+ MCP Toolbox w/ ADK
+ server, which exposes tools
+ 3. Agent SDKs:
+ and capabilities
+2. Composable & modular Integrate MCP when
+3. Facilitates rapid innovation & building agents
+ MCP Developer Guide
+ dev uptake
+
+Challenges being addressed
+ Neo4j Data Loading &
+ÿor security and
+operationalization GenAI Courses",46,48,47
+48,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,8,Resources,Get Started with MCP,"Everything a developer needs to know
+
+Get Started with MCP
+
+Additional Resources
+
+Neo4j
+ ● Neo4j MCP Servers: github.com/neo4j-contrib/mcp-neo4j/
+ ● Free Neo4j Cloud: console.neo4j.io
+MCP
+ ● modelcontextprotocol.io
+ ● github.com/modelcontextprotocol
+ ● MCP Tools - Agent Development Kit: google.github.io/adk-docs/tools/mcp-tools/",46,48,48
+49,MCP-for-LLM-Agents-Infrastructure-APIs-and-Data-Services.pdf,9,Thank you!,,Thank you!,49,49,49

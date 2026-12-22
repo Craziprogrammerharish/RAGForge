@@ -1,19 +1,20 @@
-﻿.env
+﻿# Credentials
+.env
 .env.*
 !.env.example
+
+# Virtual environment
 .venv/
+
+# Python cache
 __pycache__/
 *.pyc
+
+# Jupyter checkpoints
 .ipynb_checkpoints/
-vector_db/
-*.sqlite3
-*.db
-outputs/
-data/*.pdf
+
+# IDE settings
 .vscode/
 
-notebooks/02_Embedding_and_VectorDB.ipynb
-
-src/01_PDF_Extraction.txt
-
-notebooks/02_Embedding_and_VectorDB.ipynb
+# Third-party source PDF
+data/*.pdf

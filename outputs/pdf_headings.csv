@@ -1,0 +1,50 @@
+﻿page_num,heading_1,heading_2,heading_3
+1,Model Context,Protocol (MCP),Everything you need to know about connecting your
+2,Agenda,Background: AI & Agents,MCP Overview & Beneﬁts
+3,Background,Context,Agents & Architecture
+4,What is an Agent?,Agents are applications that use,generative AI models to think and act
+5,The journey to Agents,Workﬂows,Agents
+6,"AI Agents plan, reason, and execute tasks ÿor users",Four Key Components,●
+7,Challenges with Agents,Lack oÿ standards and monolithic,architecture:
+8,Solution….,An open protocol that standardizes how,applications provide context to LLMs.
+9,Broad Adoption,,
+10,MCP Solves Agent Challenges,MCP follows a client-server architecture where a host application can connect to multiple servers,1.
+11,MCP Architecture,MCP Client,MCP Server
+12,MCP Hosts,Most MCP Hosts are,Developer Tools
+13,MCP Registries & Marketplaces,MCP Servers GitHub (500),●
+14,MCP Servers and Integrations,Data Services,Inÿrastructure APIs
+15,Graph Database MCP Tools,mcp-neo4j-cypher,mcp-neo4j-memory
+16,Data & Memory,Services with MCP,Demo + Architecture
+17,Conﬁgure MCP Server,,
+18,MCP Architecture - Data Services,MCP Host,MCP Client
+19,FastMCP,github.com/neo4j-contrib/mcp-neo4j,
+20,MCP Inspector,npx @modelcontextprotocol/inspector,
+21,MCP Server Example - Database Access,,
+22,Assistant Memory,Capture Learnings & Retain Knowledge,Explainable Representation
+23,System Prompt ÿor Automatic Memory Capture,,
+24,MCP Server Example - Memory,,
+25,MCP Architecture - Memory Services,MCP Host,MCP Client
+26,FastMCP,github.com/neo4j-contrib/mcp-neo4j,
+27,Infrastructure,APIs with MCP,Architecture + Demo
+28,MCP ÿor Inÿrastructure,,
+29,MCP Architecture - Inÿrastructure Services,MCP Host,MCP Client
+30,Aura API,neo4j.com/docs/aura/platform/api/specification,
+31,MCP Server Example - Inÿrastructure Services,,
+32,Agent SDKs,Workﬂow & Demo,
+33,"Agent SDK - e.g. ADK, LangGraph, CrewAI",MCP Host,ADK Runner
+34,ADK with MCP Tools to Access a Neo4j Server,github.com/jexp/adk-mcp-test,from google.adk.agents import Agent
+35,ADK with MCP Tools to Access a Neo4j Server,,
+36,ADK with MCP Tools to Access a Neo4j Server,,
+37,Investment,Research Agent,Using a Knowledge Graph to gather insights
+38,Company & News Graph,Companies,●
+39,Some Tools,List oÿ industries,News in timeÿrame
+40,Neo4j Integration,in MCP Toolbox,Neo4j Sources & Cypher Tools
+41,ADK with MCP Toolbox ÿor Databases,from google.adk.tools.mcp_tool.mcp_toolset,"import MCPToolset, SseServerParams"
+42,Source Deﬁnition,sources:,companies-graph:
+43,Tool Deﬁnition,tools:,companies_in_articles:
+44,"Investment Agent (ADK, MCP, GraphRAG)",🛠,🛠
+45,MCP Challenges Being Addressed,Discovery/ Package Mgmt,"No signature, trusted package"
+46,Resources,,
+47,Get Started with MCP,MCP Summary,Fundamentals to Learn
+48,Get Started with MCP,Additional Resources,Everything a developer needs to know
+49,Thank you!,,

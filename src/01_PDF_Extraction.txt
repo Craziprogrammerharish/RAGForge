@@ -1,0 +1,17 @@
+import sys
+from pathlib import Path
+
+import pymupdf
+import pandas as pd
+
+print("Python Version:", sys.version.split()[0])
+print("Python Interpreter:", sys.executable)
+print("Working Directory:", Path.cwd())
+
+print("\nLibraries imported successfully!")
+
+
+
+print (4)
+
+
